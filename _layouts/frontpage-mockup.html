@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{{ page.title }} — Homepage concept | {{ site.title }}</title>
+  <link rel="stylesheet" href="{{ '/frontpage-mockups/mockups.css' | relative_url }}">
+</head>
+<body class="concept concept--{{ page.design }}">
+  <div class="concept-notice">
+    <span>Homepage concept {{ page.number }} / 05 · {{ page.title }}</span>
+    <a href="{{ '/frontpage-mockups/' | relative_url }}">All concepts &larr;</a>
+  </div>
+  <header class="site-header wrap">
+    <a class="brand" href="{{ '/' | relative_url }}">~/espen<span>_</span></a>
+    <nav aria-label="Main navigation">
+      <a href="{{ '/' | relative_url }}">Blog</a>
+      <a href="{{ '/articles/' | relative_url }}">Articles</a>
+      <a href="{{ '/resources/' | relative_url }}">Resources</a>
+      <a href="{{ '/about/' | relative_url }}">About</a>
+      <a href="{{ '/contact/' | relative_url }}">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    {% assign featured = site.posts | first %}
+    {% if page.design == 'terminal' %}
+      <section class="hero wrap terminal-hero">
+        <div class="terminal-window">
+          <div class="window-bar"><span>● ● ●</span><span>espen@skuggerud: ~</span><span>01</span></div>
+          <div class="terminal-body">
+            <p class="eyebrow">$ cat about.md</p>
+            <h1>Security operations,<br><em>built with purpose.</em></h1>
+            <p class="lead">Securing SOCs, engineering detections, and automating the work that keeps systems safer.</p>
+            <div class="actions">
+              <a class="button" href="{{ '/articles/' | relative_url }}">$ explore articles &rarr;</a>
+              <a class="text-link" href="{{ '/about/' | relative_url }}">$ whoami &rarr;</a>
+            </div>
+          </div>
+        </div>
+        <div class="terminal-aside">
+          <p class="eyebrow">// current interests</p>
+          <ul><li><span>01</span> Detection engineering</li><li><span>02</span> SOC automation</li><li><span>03</span> Infrastructure as code</li><li><span>04</span> Home labs &amp; AI agents</li></ul>
+          <p class="aside-note">Notes from the intersection of security, systems, and curiosity.</p>
+        </div>
+      </section>
+    {% elsif page.design == 'editorial' %}
+      <section class="hero wrap editorial-hero">
+        <div>
+          <p class="eyebrow">Independent notes on cybersecurity &amp; technology</p>
+          <h1>Making sense of <em>security.</em></h1>
+          <p class="lead">Ideas, practical guides, and lessons from the world of security operations. Written by Espen.</p>
+          <a class="text-link" href="{{ '/about/' | relative_url }}">A little about me &rarr;</a>
+        </div>
+        {% if featured %}
+        <a class="cover-story" href="{{ featured.url | relative_url }}">
+          {% if featured.thumbnail %}<img src="{{ featured.thumbnail | relative_url }}" alt="">{% endif %}
+          <span class="cover-label">The latest story <span>&nearr;</span></span>
+          <strong>{{ featured.title | escape }}</strong>
+          <span>{{ featured.date | date: "%B %d, %Y" }}</span>
+        </a>
+        {% endif %}
+      </section>
+    {% elsif page.design == 'blueprint' %}
+      <section class="hero wrap blueprint-hero">
+        <div class="blueprint-main">
+          <p class="eyebrow">SEC / 001 &nbsp; · &nbsp; SYSTEM OVERVIEW</p>
+          <h1>Security is<br>a <em>practice.</em></h1>
+          <p class="lead">Building better security operations through detection engineering, automation, and a healthy curiosity for how things work.</p>
+          <div class="actions">
+            <a class="button" href="{{ '/articles/' | relative_url }}">Explore the articles &rarr;</a>
+            <a class="text-link" href="{{ '/contact/' | relative_url }}">Get in touch &nearr;</a>
+          </div>
+        </div>
+        <aside class="blueprint-aside" aria-label="Areas of interest">
+          <p class="eyebrow">AREAS OF INTEREST / 004</p>
+          <p><span>01 /</span> SOC operations</p><p><span>02 /</span> Detection engineering</p><p><span>03 /</span> Automation &amp; IaC</p><p><span>04 /</span> Home labs &amp; AI</p>
+          <small>SKUGGERUDSEC — FIELD NOTES</small>
+        </aside>
+      </section>
+    {% elsif page.design == 'fieldnotes' %}
+      <section class="hero wrap field-hero">
+        <div class="field-intro">
+          <p class="eyebrow">FIELD NOTES &nbsp; / &nbsp; BY ESPEN</p>
+          <h1>Curious about<br><em>how things work.</em></h1>
+          <p class="lead">A personal notebook on security operations, automation, home labs, and the ideas worth sharing along the way.</p>
+          <a class="button" href="{{ '/about/' | relative_url }}">Meet the author &rarr;</a>
+        </div>
+        <div class="field-card">
+          <p class="eyebrow">A NOTE FROM THE DESK &nbsp; 01 / 05</p>
+          <p class="field-quote">“There is always something new to learn.”</p>
+          <div class="field-topics"><span>Security operations</span><span>Automation</span><span>Home labs</span><span>AI agents</span></div>
+          <a href="{{ '/resources/' | relative_url }}">Explore useful resources &rarr;</a>
+        </div>
+      </section>
+    {% else %}
+      <section class="hero wrap signal-hero">
+        <div class="signal-intro">
+          <p class="eyebrow"><span class="signal-dot"></span> SKUGGERUDSEC / THE SECURITY BRIEF</p>
+          <h1>Less noise.<br><em>More signal.</em></h1>
+          <p class="lead">Clear thinking on cybersecurity, practical defense, and the systems behind the screen.</p>
+          <div class="actions"><a class="button" href="{{ '/articles/' | relative_url }}">Browse articles &rarr;</a><a class="text-link" href="{{ '/resources/' | relative_url }}">Explore resources &rarr;</a></div>
+        </div>
+        <div class="signal-panel">
+          <p class="eyebrow">YOUR STARTING POINT <span>↗</span></p>
+          <a href="{{ '/articles/' | relative_url }}"><span>01</span><strong>Read the articles</strong><span>↗</span></a>
+          <a href="{{ '/resources/' | relative_url }}"><span>02</span><strong>Explore resources</strong><span>↗</span></a>
+          <a href="{{ '/about/' | relative_url }}"><span>03</span><strong>About Espen</strong><span>↗</span></a>
+          <a href="{{ '/contact/' | relative_url }}"><span>04</span><strong>Start a conversation</strong><span>↗</span></a>
+        </div>
+      </section>
+    {% endif %}
+
+    <section class="recent wrap" aria-labelledby="recent-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">{% if page.design == 'blueprint' %}LOG / 002{% elsif page.design == 'terminal' %}$ ls ./posts{% else %}FROM THE BLOG{% endif %}</p><h2 id="recent-heading">Recent articles<span>.</span></h2></div>
+        <a class="text-link" href="{{ '/articles/' | relative_url }}">View all articles &rarr;</a>
+      </div>
+      <div class="article-grid">
+        {% for post in site.posts limit: 3 %}
+          <article class="article-card">
+            {% if post.thumbnail %}<a class="article-image" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ post.thumbnail | relative_url }}" alt="" loading="lazy"></a>{% endif %}
+            <div class="article-content">
+              <p class="article-meta">{{ post.categories | first | default: 'Article' }} <span> / </span> {{ post.date | date: "%b %d, %Y" }}</p>
+              <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+              <p class="article-excerpt">{{ post.excerpt | strip_html | truncatewords: 20 }}</p>
+              <a class="article-link" href="{{ post.url | relative_url }}">Read article &rarr;</a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+    <section class="contact-strip wrap">
+      <div><p class="eyebrow">KEEP THE CONVERSATION GOING</p><h2>Have something in mind?</h2></div>
+      <a class="button" href="{{ '/contact/' | relative_url }}">Get in touch &rarr;</a>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><span>© {{ 'now' | date: '%Y' }} Skuggerud</span><a href="https://github.com/espenssk">GitHub &nearr;</a><a href="{{ '/frontpage-mockups/' | relative_url }}">Back to concepts</a></footer>
+</body>
+</html>

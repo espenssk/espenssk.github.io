@@ -6,10 +6,11 @@
     <title>{{ page.title }} | {{ site.title }}</title>
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.hcaptcha.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://*.hcaptcha.com; frame-src https://*.hcaptcha.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; frame-ancestors 'self'">
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+    {% if page.homepage %}<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">{% endif %}
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
     {% seo %}
   </head>
-  <body>
+  <body{% if page.homepage %} class="editorial-home"{% endif %}>
     {% include header.html %}
 
     <main>

@@ -1,0 +1,44 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Homepage concepts | {{ site.title }}</title>
+  <link rel="stylesheet" href="{{ '/frontpage-mockups/mockups.css' | relative_url }}">
+</head>
+<body class="gallery">
+  <header class="gallery-header">
+    <a class="gallery-back" href="{{ '/' | relative_url }}">&larr; Back to homepage</a>
+    <p class="eyebrow">SKUGGERUDSEC / DESIGN EXPLORATION</p>
+    <h1>Five directions.<br><em>One homepage.</em></h1>
+    <p>Five alternatives for the current site, using your articles, navigation, and security focus. Open a concept to explore it at full size.</p>
+  </header>
+  <main class="gallery-grid">
+    {% assign concepts = site.pages | where: 'layout', 'frontpage-mockup' | sort: 'number' %}
+    {% for concept in concepts %}
+    <article class="gallery-card">
+      <a class="gallery-preview" href="{{ concept.url | relative_url }}" tabindex="-1" aria-hidden="true">
+        <iframe src="{{ concept.url | relative_url }}" title="Preview of {{ concept.title | escape }}" loading="lazy" tabindex="-1"></iframe>
+      </a>
+      <div class="gallery-card-body">
+        <div><p class="eyebrow">CONCEPT {{ concept.number }}</p><h2><a href="{{ concept.url | relative_url }}">{{ concept.title | escape }}</a></h2>
+        {% case concept.design %}
+          {% when 'terminal' %}<p>A cleaner, more spacious evolution of the terminal-inspired homepage.</p>
+          {% when 'editorial' %}<p>An editorial magazine layout that puts writing and featured stories first.</p>
+          {% when 'blueprint' %}<p>A technical, structured look inspired by operations and system diagrams.</p>
+          {% when 'fieldnotes' %}<p>A warm, personal notebook for sharing ideas, experiments, and resources.</p>
+          {% when 'signal' %}<p>A bold, high-contrast landing page with direct paths to the essentials.</p>
+        {% endcase %}
+        </div>
+        <a class="gallery-open" href="{{ concept.url | relative_url }}">Explore concept &rarr;</a>
+      </div>
+    </article>
+    {% endfor %}
+  </main>
+  <footer class="gallery-footer">Design concepts for the homepage. Concept 02 is the design currently in use.</footer>
+</body>
+</html>
