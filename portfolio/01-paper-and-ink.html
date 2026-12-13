@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espen — SOC Operations Consultant</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --ink: #1c1a17;
+      --muted: #6b645c;
+      --rule: #dfd9ce;
+      --accent: #9e472a;
+      --accent-hover: #823820;
+      --surface: #efeae0;
+    }
+
+    * { box-sizing: border-box; }
+
+    ::selection {
+      background: #e5dccb;
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      justify-content: center;
+      padding: clamp(3.5rem, 10vh, 7rem) 1.5rem;
+    }
+
+    main {
+      width: 100%;
+      max-width: 33rem;
+    }
+
+    .eyebrow {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 1.1rem;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.2rem);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      margin: 0 0 1.15rem;
+    }
+
+    p {
+      margin: 0;
+      font-size: 1.06rem;
+      color: var(--ink);
+    }
+
+    .muted-copy {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--rule);
+      margin: 2.6rem 0;
+    }
+
+    h2 {
+      font-size: 1.05rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--muted);
+      margin: 0 0 0.7rem;
+    }
+
+    .contact-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .toggle-btn {
+      appearance: none;
+      background: var(--accent);
+      color: #fbf9f5;
+      border: 1px solid var(--accent);
+      padding: 0.62rem 1.35rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .toggle-btn:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .toggle-btn:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .direct-mail {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.1rem;
+    }
+
+    .direct-mail:visited { color: var(--muted); }
+    .direct-mail:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    .composer {
+      margin-top: 1.6rem;
+      display: none;
+      gap: 1.1rem;
+    }
+
+    .composer.open {
+      display: grid;
+    }
+
+    .field {
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    label {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--rule);
+      padding: 0.5rem 0;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.98rem;
+      transition: border-color 0.18s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-bottom-color: var(--accent);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 4.5rem;
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 0.35rem;
+    }
+
+    .status {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 0.84rem;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section aria-labelledby="bio-heading">
+      <p class="eyebrow">Espen &middot; SOC Operations Consultant</p>
+      <h1 id="bio-heading">Quiet, resilient security operations built around clarity rather than noise.</h1>
+      <p class="muted-copy">
+        I advise and partner with teams to design dependable Security Operations Centers—refining detection quality, simplifying incident workflows, and introducing thoughtful automation so analysts can focus on human judgment.
+      </p>
+    </section>
+
+    <hr>
+
+    <section aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading">On cybersecurity &amp; privacy</h2>
+      <p class="muted-copy">
+        Sound cybersecurity protects the continuity of the institutions we depend on; sound privacy protects the autonomy of the people inside them. Well-crafted operations honor both—achieving clear threat visibility through restraint, minimal data retention, and earned trust.
+      </p>
+    </section>
+
+    <hr>
+
+    <section aria-labelledby="contact-heading">
+      <div class="contact-header">
+        <div>
+          <h2 id="contact-heading" style="margin-bottom: 0.25rem;">Inquiries</h2>
+          <a class="direct-mail" href="mailto:contact@skuggerud.no">contact@skuggerud.no</a>
+        </div>
+        <button type="button" class="toggle-btn" id="openComposer" aria-expanded="false" aria-controls="messageForm">
+          Message me
+        </button>
+      </div>
+
+      <form class="composer" id="messageForm">
+        <div class="field">
+          <label for="m1-name">Name</label>
+          <input id="m1-name" name="name" type="text" required autocomplete="name" placeholder="Your name">
+        </div>
+        <div class="field">
+          <label for="m1-email">Email</label>
+          <input id="m1-email" name="email" type="email" required autocomplete="email" placeholder="you@organization.com">
+        </div>
+        <div class="field">
+          <label for="m1-note">Message</label>
+          <textarea id="m1-note" name="message" required placeholder="Briefly share what you are working on"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="toggle-btn">Send note</button>
+          <span class="status" id="m1Status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('openComposer');
+      var form = document.getElementById('messageForm');
+      var status = document.getElementById('m1Status');
+
+      btn.addEventListener('click', function () {
+        var isOpen = form.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+        btn.textContent = isOpen ? 'Close' : 'Message me';
+        if (isOpen) {
+          document.getElementById('m1-name').focus();
+        }
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!form.checkValidity()) return;
+        status.textContent = 'Thank you — your message has been noted.';
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
