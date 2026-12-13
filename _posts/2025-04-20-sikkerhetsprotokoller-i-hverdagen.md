@@ -3,6 +3,7 @@ layout: post
 title: "Sikkerhetsprotokoller i hverdagen"
 date: 2025-04-20
 categories: [article]
+tags: [protokoller, nettverkssikkerhet, kryptering]
 thumbnail: /assets/images/protocol.png
 excerpt: >
   Fra hjemmenettverk til jobb-PC: sikkerhetsprotokoller finnes overalt. Men hva betyr de egentlig, og hvorfor er de viktige?

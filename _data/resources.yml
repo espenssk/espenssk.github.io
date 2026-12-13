@@ -1,0 +1,47 @@
+- title: MITRE ATT&CK
+  url: https://attack.mitre.org/
+  category: Threat Intelligence
+
+- title: VirusTotal
+  url: https://www.virustotal.com/
+  category: Multi-Tool Lookup
+
+- title: Have I Been Pwned
+  url: https://haveibeenpwned.com/
+  category: Breach Lookup
+
+- title: Shodan
+  url: https://www.shodan.io/
+  category: Internet Scanning
+
+- title: GTFOBins
+  url: https://gtfobins.github.io/
+  category: Living-off-the-Land
+
+- title: CyberChef
+  url: https://gchq.github.io/CyberChef/
+  category: Data Manipulation
+
+- title: Sigma Rules
+  url: https://github.com/SigmaHQ/sigma
+  category: Detection Engineering
+
+- title: Microsoft Sentinel GitHub Repo
+  url: https://github.com/Azure/Azure-Sentinel
+  category: SIEM Content
+
+- title: OWASP Top 10
+  url: https://owasp.org/www-project-top-ten/
+  category: Application Security
+
+- title: Explainshell
+  url: https://explainshell.com/
+  category: Shell/CLI Reference
+
+- title: Regex101
+  url: https://regex101.com/
+  category: Dev Tooling
+
+- title: urlscan.io
+  url: https://urlscan.io/
+  category: Multi-Tool Lookup

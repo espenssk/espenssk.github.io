@@ -3,6 +3,7 @@ layout: post
 title: "Introduksjon til cybersikkerhet"
 date: 2025-04-20
 categories: [article]
+tags: [sikkerhet, grunnleggende, cybersikkerhet]
 thumbnail: /assets/images/intro.png
 excerpt: >
   Hva er cybersikkerhet, og hvorfor er det viktig? I dette innlegget får du en enkel innføring i grunnleggende begreper og tiltak.

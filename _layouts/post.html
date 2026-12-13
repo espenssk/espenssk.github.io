@@ -1,8 +1,57 @@
 ---
 layout: default
 ---
-<article class="post">
-  <h2>{{ page.title }}</h2>
-  <p><em>{{ page.date | date: "%B %d, %Y" }}</em></p>
-  {{ content }}
+<a href="{{ '/articles/' | relative_url }}" class="back-link" id="back-link">← Back</a>
+
+{% assign rt_words = page.content | strip_html | number_of_words %}
+{% assign rt_added = rt_words | divided_by: 10 | plus: 1 %}
+{% assign file_slug = page.path | split: '/' | last %}
+
+<article class="post commit-view">
+  <header class="commit-header">
+    <h2 class="commit-title">{{ page.title }}</h2>
+    <div class="commit-meta-row">
+      <span class="commit-avatar" aria-hidden="true">👤</span>
+      <span class="commit-author">espenssk</span>
+      <span>committed on</span>
+      <time class="commit-time" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
+      <code class="commit-sha" data-seed="{{ page.title }}{{ page.date }}" title="commit hash">-------</code>
+    </div>
+    <div class="commit-labels-row">
+      {% for cat in page.categories %}<span class="label-pill label-category">{{ cat }}</span>{% endfor %}
+      {% for tag in page.tags %}<span class="label-pill label-tag">#{{ tag }}</span>{% endfor %}
+      <span class="label-pill label-reading-time">⏱ {% include reading-time.html content=page.content %}</span>
+    </div>
+  </header>
+
+  <div class="file-panel">
+    <div class="file-panel-header">
+      <span class="file-icon" aria-hidden="true">📄</span>
+      <span class="file-name">{{ file_slug }}</span>
+      <span class="diffstat" title="Approximate content added">
+        <span class="diff-add">+{{ rt_added }}</span>
+        <span class="diff-remove">-0</span>
+      </span>
+    </div>
+    <div class="file-panel-body post-content">
+      {{ content }}
+    </div>
+  </div>
 </article>
+
+<script>
+  (function () {
+    var backLink = document.getElementById("back-link");
+    if (!backLink) return;
+    var referrer = document.referrer;
+    if (referrer) {
+      try {
+        if (new URL(referrer).origin === window.location.origin) {
+          backLink.setAttribute("href", referrer);
+        }
+      } catch (e) {
+        // Malformed/opaque referrer — keep the default back-link target.
+      }
+    }
+  })();
+</script>
