@@ -1,0 +1,8 @@
+{% comment %}
+  Estimates reading time for a post at ~200 words/minute.
+  Usage: {% include reading-time.html content=post.content %}
+{% endcomment %}
+{% assign rt_words = include.content | strip_html | number_of_words %}
+{% assign rt_minutes = rt_words | divided_by: 200 %}
+{% assign rt_remainder = rt_words | modulo: 200 %}
+{% if rt_remainder > 0 or rt_minutes == 0 %}{% assign rt_minutes = rt_minutes | plus: 1 %}{% endif %}{{ rt_minutes }} min read

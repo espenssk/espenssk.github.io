@@ -4,13 +4,7 @@
 function toggleMenu(btn) {
   const nav = document.getElementById('main-nav');
   const expanded = nav.classList.toggle('active');
--  btn.setAttribute('aria-expanded', expanded);
-+  btn.setAttribute('aria-expanded', expanded.toString());
-}
-
-function toggleMenu() {
-  var nav = document.getElementById('main-nav');
-  nav.classList.toggle('active');
+  if (btn) btn.setAttribute('aria-expanded', expanded.toString());
 }
 
 function toggleTheme() {
@@ -23,7 +17,7 @@ function toggleTheme() {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-  // Load theme preference
+  // Load theme preference: default is light (white) unless the user explicitly chose dark
   const savedTheme = localStorage.getItem('theme');
   const body = document.body;
   const toggleBtn = document.querySelector('.floating-toggle');

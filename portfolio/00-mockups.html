@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOC Consultant Homepage Mockups</title>
+  <style>
+    :root {
+      --bg: #f3f0e8;
+      --surface: #faf8f3;
+      --ink: #1b1917;
+      --muted: #69635b;
+      --border: #dcd6ca;
+      --accent: #9e472a;
+    }
+
+    * { box-sizing: border-box; }
+
+    ::selection {
+      background: #e4dccd;
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.stage-mode {
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.55rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .studio-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    .studio-title span {
+      font-weight: 400;
+      color: var(--muted);
+      margin-left: 0.4rem;
+    }
+
+    @media (max-width: 1280px) {
+      .studio-title span { display: none; }
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 0.36rem 0.68rem;
+      font: inherit;
+      font-size: 0.77rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink);
+    }
+
+    .tab-btn:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .open-direct {
+      font-size: 0.78rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .open-direct:visited { color: var(--accent); }
+    .open-direct:hover { text-decoration: underline; }
+
+    /* Gallery Overview */
+    .gallery {
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .gallery.hidden { display: none; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .preview-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background: #eae6df;
+      cursor: pointer;
+    }
+
+    .preview-frame-wrap iframe {
+      width: 200%;
+      height: 200%;
+      border: 0;
+      transform: scale(0.5);
+      transform-origin: top left;
+      pointer-events: none;
+    }
+
+    .card-meta {
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .card-top h2 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .file-pill {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .swatches {
+      display: flex;
+      gap: 0.3rem;
+    }
+
+    .swatch {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid rgba(27, 25, 23, 0.18);
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 0.35rem;
+    }
+
+    .inspect-btn {
+      background: var(--ink);
+      color: var(--surface);
+      border: 0;
+      padding: 0.42rem 0.85rem;
+      font: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .inspect-btn:hover {
+      background: var(--accent);
+    }
+
+    /* Fullscreen Single Preview */
+    .stage {
+      display: none;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .stage.active {
+      display: flex;
+    }
+
+    .stage iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      flex: 1;
+    }
+
+    @media (max-width: 500px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="studio-title">
+      SOC Consultant Mockups
+      <span>All 6 standalone concepts</span>
+    </div>
+
+    <nav class="tabs" aria-label="Mockup selector">
+      <button type="button" class="tab-btn active" data-view="all">All 6</button>
+      <button type="button" class="tab-btn" data-view="01-paper-and-ink.html">01 Paper &amp; Ink</button>
+      <button type="button" class="tab-btn" data-view="02-declassified.html">02 Declassified</button>
+      <button type="button" class="tab-btn" data-view="03-nordic-sage.html">03 Nordic Sage</button>
+      <button type="button" class="tab-btn" data-view="04-navy-blueprint.html">04 Navy Blueprint</button>
+      <button type="button" class="tab-btn" data-view="05-amber-blueprint.html">05 Amber Blueprint</button>
+      <button type="button" class="tab-btn" data-view="06-security-edit.html">06 Security Edit</button>
+    </nav>
+
+    <a class="open-direct" id="standaloneLink" href="01-paper-and-ink.html" target="_blank" rel="noopener">Open 01 standalone &rarr;</a>
+  </header>
+
+  <main class="gallery" id="galleryView">
+    <article class="card">
+      <div class="preview-frame-wrap" data-target="01-paper-and-ink.html" title="Inspect 01 Paper & Ink full size">
+        <iframe src="01-paper-and-ink.html" title="01 Paper & Ink preview" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+      </div>
+      <div class="card-meta">
+        <div class="card-top">
+          <h2>01 &mdash; Warm Paper &amp; Ink</h2>
+          <div class="swatches" aria-label="Color palette">
+            <span class="swatch" style="background:#f6f3ec"></span>
+            <span class="swatch" style="background:#1c1a17"></span>
+            <span class="swatch" style="background:#9e472a"></span>
+          </div>
+        </div>
+        <span class="file-pill">01-paper-and-ink.html</span>
+        <p class="card-desc">Editorial single-column literary layout on unbleached paper with sumi ink serif typography and terracotta inline composer.</p>
+        <div class="card-actions">
+          <button type="button" class="inspect-btn" data-target="01-paper-and-ink.html">Full preview</button>
+          <a class="open-direct" href="01-paper-and-ink.html">Open file &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="preview-frame-wrap" data-target="02-declassified.html" title="Inspect 02 Declassified full size">
+        <iframe src="02-declassified.html" title="02 Declassified preview" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+      </div>
+      <div class="card-meta">
+        <div class="card-top">
+          <h2>02 &mdash; Declassified</h2>
+          <div class="swatches" aria-label="Color palette">
+            <span class="swatch" style="background:#1f1d1a"></span>
+            <span class="swatch" style="background:#efe9dc"></span>
+            <span class="swatch" style="background:#a3231c"></span>
+          </div>
+        </div>
+        <span class="file-pill">02-declassified.html</span>
+        <p class="card-desc">Typewritten public-release dossier on aged paper over a dark desk, with animated redactions and a stamped Web3Forms briefing request.</p>
+        <div class="card-actions">
+          <button type="button" class="inspect-btn" data-target="02-declassified.html">Full preview</button>
+          <a class="open-direct" href="02-declassified.html">Open file &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="preview-frame-wrap" data-target="03-nordic-sage.html" title="Inspect 03 Nordic Sage full size">
+        <iframe src="03-nordic-sage.html" title="03 Nordic Sage preview" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+      </div>
+      <div class="card-meta">
+        <div class="card-top">
+          <h2>03 &mdash; Nordic Sage &amp; Linen</h2>
+          <div class="swatches" aria-label="Color palette">
+            <span class="swatch" style="background:#e6e8df"></span>
+            <span class="swatch" style="background:#faf8f3"></span>
+            <span class="swatch" style="background:#2b3628"></span>
+          </div>
+        </div>
+        <span class="file-pill">03-nordic-sage.html</span>
+        <p class="card-desc">Scandinavian split-screen pairing muted botanical sage and soft linen, grounding the bio and privacy ethic opposite a calm contact pane.</p>
+        <div class="card-actions">
+          <button type="button" class="inspect-btn" data-target="03-nordic-sage.html">Full preview</button>
+          <a class="open-direct" href="03-nordic-sage.html">Open file &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="preview-frame-wrap" data-target="04-navy-blueprint.html" title="Inspect 04 Navy Blueprint full size">
+        <iframe src="04-navy-blueprint.html" title="04 Navy Blueprint preview" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+      </div>
+      <div class="card-meta">
+        <div class="card-top">
+          <h2>04 &mdash; Navy Blueprint</h2>
+          <div class="swatches" aria-label="Color palette">
+            <span class="swatch" style="background:#111f3c"></span>
+            <span class="swatch" style="background:#172949"></span>
+            <span class="swatch" style="background:#d2e1ff"></span>
+          </div>
+        </div>
+        <span class="file-pill">04-navy-blueprint.html</span>
+        <p class="card-desc">Full-bleed architectural navy grid with oversized monospace branding on the left and stacked contact &amp; privacy panels on the right.</p>
+        <div class="card-actions">
+          <button type="button" class="inspect-btn" data-target="04-navy-blueprint.html">Full preview</button>
+          <a class="open-direct" href="04-navy-blueprint.html">Open file &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="preview-frame-wrap" data-target="05-amber-blueprint.html" title="Inspect 05 Amber Blueprint full size">
+        <iframe src="05-amber-blueprint.html" title="05 Amber Blueprint preview" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+      </div>
+      <div class="card-meta">
+        <div class="card-top">
+          <h2>05 &mdash; Amber Blueprint</h2>
+          <div class="swatches" aria-label="Color palette">
+            <span class="swatch" style="background:#101418"></span>
+            <span class="swatch" style="background:#151b21"></span>
+            <span class="swatch" style="background:#f59e0b"></span>
+          </div>
+        </div>
+        <span class="file-pill">05-amber-blueprint.html</span>
+        <p class="card-desc">Dark slate dot-grid engineering specification with SEC-01/02/03 section headers, amber rationale callout, and inline dispatch form.</p>
+        <div class="card-actions">
+          <button type="button" class="inspect-btn" data-target="05-amber-blueprint.html">Full preview</button>
+          <a class="open-direct" href="05-amber-blueprint.html">Open file &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="preview-frame-wrap" data-target="06-security-edit.html" title="Inspect 06 Security Edit full size">
+        <iframe src="06-security-edit.html" title="06 Security Edit preview" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+      </div>
+      <div class="card-meta">
+        <div class="card-top">
+          <h2>06 &mdash; The Security Edit</h2>
+          <div class="swatches" aria-label="Color palette">
+            <span class="swatch" style="background:#171d19"></span>
+            <span class="swatch" style="background:#eeeae2"></span>
+            <span class="swatch" style="background:#c3ee99"></span>
+          </div>
+        </div>
+        <span class="file-pill">06-security-edit.html</span>
+        <p class="card-desc">Multi-concept editorial showcase ("Security, by design") featuring 5 green, sage, and warm-linen brand directions on one scrollable page.</p>
+        <div class="card-actions">
+          <button type="button" class="inspect-btn" data-target="06-security-edit.html">Full preview</button>
+          <a class="open-direct" href="06-security-edit.html">Open file &rarr;</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <section class="stage" id="stageView" aria-label="Full viewport mockup preview">
+    <iframe id="stageFrame" src="01-paper-and-ink.html" title="Active mockup full preview"></iframe>
+  </section>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.tab-btn');
+      var gallery = document.getElementById('galleryView');
+      var stage = document.getElementById('stageView');
+      var stageFrame = document.getElementById('stageFrame');
+      var standaloneLink = document.getElementById('standaloneLink');
+
+      var labels = {
+        '01-paper-and-ink.html': '01',
+        '02-declassified.html': '02',
+        '03-nordic-sage.html': '03',
+        '04-navy-blueprint.html': '04',
+        '05-amber-blueprint.html': '05',
+        '06-security-edit.html': '06'
+      };
+
+      function selectView(view) {
+        tabs.forEach(function (t) {
+          t.classList.toggle('active', t.getAttribute('data-view') === view);
+        });
+
+        if (view === 'all') {
+          document.body.classList.remove('stage-mode');
+          gallery.classList.remove('hidden');
+          stage.classList.remove('active');
+          standaloneLink.href = '01-paper-and-ink.html';
+          standaloneLink.innerHTML = 'Open 01 standalone &rarr;';
+        } else {
+          document.body.classList.add('stage-mode');
+          gallery.classList.add('hidden');
+          stage.classList.add('active');
+          if (stageFrame.getAttribute('src') !== view) {
+            stageFrame.setAttribute('src', view);
+          }
+          standaloneLink.href = view;
+          standaloneLink.innerHTML = 'Open ' + (labels[view] || '') + ' standalone &rarr;';
+        }
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          selectView(tab.getAttribute('data-view'));
+        });
+      });
+
+      document.querySelectorAll('[data-target]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          selectView(el.getAttribute('data-target'));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

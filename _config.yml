@@ -1,8 +1,10 @@
-title: EatherSec
+title: SkuggerudSec
 description: Your source for insight and confidence in the world of cyber security
 baseurl: ""
-url: "https://espenssk.github.io"
+url: "https://skuggerud.no"
 # theme: minima  # REMOVE this to use your own layouts
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
+include:
+  - .well-known

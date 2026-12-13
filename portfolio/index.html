@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Espen — Cybersecurity SOC Operations Consultant specializing in detection engineering, SIEM/SOAR automation, and privacy-conscious security operations.">
+  <title>Espen — Cybersecurity SOC Operations Consultant</title>
+  <style>
+    :root {
+      --bg: #101418;
+      --panel: #151b21;
+      --text: #e7ecef;
+      --muted: #8f9ca8;
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.1);
+      --line: #28323c;
+      --mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(143, 156, 168, 0.14) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 2.25rem 1.25rem;
+      line-height: 1.6;
+    }
+
+    .blueprint {
+      width: min(880px, 100%);
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .spec-row {
+      border-bottom: 1px solid var(--line);
+      padding: 2rem 2.25rem;
+    }
+    .spec-row:last-child { border-bottom: none; }
+
+    .spec-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.85rem;
+    }
+
+    .spec-meta span:last-child { color: var(--muted); }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    h2 {
+      margin: 0 0 0.55rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 68ch;
+    }
+
+    .rationale-row {
+      background: linear-gradient(90deg, var(--amber-soft), transparent 75%);
+      border-left: 4px solid var(--amber);
+    }
+
+    .rationale-row p { color: #d6dee5; }
+
+    .dispatch-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 1.75rem;
+      align-items: start;
+      margin-top: 0.5rem;
+    }
+
+    .direct-box {
+      margin-top: 1rem;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .direct-box a {
+      color: var(--amber);
+      text-decoration: none;
+    }
+    .direct-box a:hover { text-decoration: underline; }
+
+    form {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .inline-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 0.62rem 0.75rem;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.92rem;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--amber);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 86px;
+    }
+
+    button {
+      justify-self: start;
+      background: var(--amber);
+      color: #141007;
+      border: none;
+      padding: 0.68rem 1.35rem;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+    button:hover { filter: brightness(1.08); }
+
+    .ack {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--amber);
+      min-height: 1.1em;
+    }
+
+    @media (max-width: 720px) {
+      .spec-row { padding: 1.5rem; }
+      .dispatch-grid, .inline-fields { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="blueprint">
+    <section class="spec-row" aria-labelledby="bp-bio">
+      <div class="spec-meta">
+        <span>SEC-01 // Consultant Bio</span>
+        <span>SOC Architecture &amp; Automation</span>
+      </div>
+      <h1 id="bp-bio">Espen &mdash; Cybersecurity SOC Operations Consultant</h1>
+      <p>
+        I specialize in engineering dependable Security Operations Centers: designing detection pipelines, tuning SIEM &amp; SOAR platforms, codifying response playbooks, and automating operational toil so defensive teams detect faster and respond with confidence.
+      </p>
+    </section>
+
+    <section class="spec-row rationale-row" aria-labelledby="bp-privacy">
+      <div class="spec-meta">
+        <span>SEC-02 // Why Cybersecurity &amp; Privacy Matter</span>
+        <span>Core Mandate</span>
+      </div>
+      <h2 id="bp-privacy">Resilient Systems, Protected People</h2>
+      <p>
+        Cybersecurity defends operational integrity against adversaries, while privacy defends individuals against overreach and exposure. A well-architected SOC proves you do not have to sacrifice one for the other—combining sharp threat visibility with disciplined data governance and trust.
+      </p>
+    </section>
+
+    <section class="spec-row" id="contact" aria-labelledby="bp-contact">
+      <div class="spec-meta">
+        <span>SEC-03 // Message Me</span>
+        <span>Direct Dispatch</span>
+      </div>
+      <div class="dispatch-grid">
+        <div>
+          <h2 id="bp-contact">Message Me</h2>
+          <p>
+            Reach out regarding SOC consulting, detection engineering, or security automation initiatives.
+          </p>
+          <div class="direct-box">
+            EMAIL // <a href="mailto:contact@skuggerud.no">contact@skuggerud.no</a>
+          </div>
+        </div>
+
+        <form id="bpForm">
+          <div class="inline-fields">
+            <div>
+              <label for="b-name">Name</label>
+              <input id="b-name" name="name" type="text" required autocomplete="name" placeholder="Your name">
+            </div>
+            <div>
+              <label for="b-email">Email</label>
+              <input id="b-email" name="email" type="email" required autocomplete="email" placeholder="you@org.com">
+            </div>
+          </div>
+          <div>
+            <label for="b-msg">Message</label>
+            <textarea id="b-msg" name="message" required placeholder="How can I help?"></textarea>
+          </div>
+          <button type="submit">Message Me</button>
+          <div class="ack" id="bpAck" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('bpForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('b-name').value.trim();
+      var email = document.getElementById('b-email').value.trim();
+      var msg = document.getElementById('b-msg').value.trim();
+      if (!name || !email || !msg) return;
+      document.getElementById('bpAck').textContent = '[ACK] Message logged — I will respond shortly.';
+      this.reset();
+    });
+  </script>
+</body>
+</html>

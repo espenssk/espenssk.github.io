@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Five homepage concepts for a security operations consultant.">
+  <title>Five directions — Security, by design</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+:root { color-scheme: dark; font-family: "DM Sans", sans-serif; background: #101311; color: #e8eae4; scroll-behavior: smooth; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid #a7df64; outline-offset: 5px; }
+.gallery-header { height: 66px; padding: 0 6%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #2b302b; font-family: "DM Mono", monospace; font-size: 10px; letter-spacing: .1em; }
+.gallery-brand { display: flex; align-items: center; gap: 12px; font-weight: 500; }
+.brand-mark { color: #c7ef8b; font-size: 22px; }
+.brand-divider { color: #59615a; }
+.brand-muted, .gallery-count { color: #858e84; }
+.gallery-count span { color: #c7ef8b; margin: 0 8px; }
+.intro, .concept-nav, .concept, .gallery-footer { width: min(1320px, 88%); margin-left: auto; margin-right: auto; }
+.intro { padding: 72px 0 63px; display: flex; justify-content: space-between; align-items: end; }
+.eyebrow, .micro { font-family: "DM Mono", monospace; font-size: 10px; letter-spacing: .11em; }
+.eyebrow { color: #b7c1af; margin: 0 0 23px; }
+.status-dot { display: inline-block; width: 7px; height: 7px; background: #b6e980; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+.intro-number { color: #687267; }
+.intro h1 { font-family: "Manrope", sans-serif; font-size: clamp(46px, 5.2vw, 75px); letter-spacing: -.065em; line-height: 1.05; margin: 0; font-weight: 600; }
+.intro h1 em { font-family: "Playfair Display", serif; font-weight: 500; color: #c5e9a1; letter-spacing: -.06em; }
+.intro-copy { color: #929b90; font-size: 14px; margin: 19px 0 0; }
+.intro-side { border-left: 1px solid #424b40; padding-left: 22px; min-width: 190px; }
+.intro-side span, .nav-label, .caption-description, .caption-right, .caption-number { font-family: "DM Mono", monospace; font-size: 9px; letter-spacing: .08em; }
+.intro-side span { color: #788276; }
+.intro-side p { color: #d3dbcf; font-size: 13px; line-height: 1.65; margin: 8px 0 0; }
+.concept-nav { border-top: 1px solid #333a32; border-bottom: 1px solid #333a32; min-height: 66px; display: flex; align-items: center; gap: clamp(16px, 2.4vw, 38px); }
+.nav-label { color: #838d80; margin-right: auto; white-space: nowrap; }
+.nav-label span { color: #c4ee96; margin-left: 8px; }
+.concept-nav a { white-space: nowrap; font-size: 11px; color: #c5cbc1; }
+.concept-nav a:hover { color: #c5ee94; }
+.concept-nav b { font-family: "DM Mono", monospace; color: #778673; font-weight: 400; font-size: 9px; margin-right: 6px; }
+.concept { padding-top: 62px; scroll-margin-top: 20px; }
+.concept-caption { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; }
+.concept-caption > div { display: flex; align-items: center; gap: 18px; }
+.caption-number { color: #b5df8d; }
+.concept-caption h2 { font-size: 18px; letter-spacing: -.03em; margin: 0; font-weight: 500; }
+.caption-description { border-left: 1px solid #3e483c; color: #7d887c; padding-left: 18px; }
+.caption-right { color: #7c877b; }
+.caption-right .status-dot { width: 6px; height: 6px; }
+.mockup { overflow: hidden; min-width: 0; }
+.mock-header { height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 5.7%; border-bottom: 1px solid; }
+.mock-header nav { display: flex; align-items: center; gap: 35px; font-size: 11px; }
+.mock-header a:hover, .mock-footer a:hover { opacity: .7; }
+.mock-footer { min-height: 66px; padding: 20px 5.7%; display: flex; justify-content: space-between; gap: 20px; align-items: center; font: 9px "DM Mono", monospace; letter-spacing: .06em; }
+.signal { background: #171d19; color: #eef0e9; }
+.signal .mock-header { border-color: #39443b; }
+.signal-logo { font: 700 14px "Manrope", sans-serif; letter-spacing: -.04em; }
+.logo-symbol { color: #b8ed84; font-size: 24px; vertical-align: -3px; margin-right: 8px; }
+.logo-light { color: #839184; font-weight: 400; }
+.signal .mock-header nav { color: #acb7ac; }
+.signal .mock-header .header-contact { color: #e7f2e4; border: 1px solid #596859; padding: 11px 15px; }
+.header-contact span { margin-left: 20px; color: #b9ef8b; }
+.signal-hero { display: grid; grid-template-columns: 1.04fr .96fr; min-height: 465px; }
+.signal-copy { padding: 75px 7% 32px 11%; display: flex; flex-direction: column; align-items: flex-start; }
+.signal .micro { color: #a4b89d; margin: 0; }
+.micro-slash { color: #647563; margin: 0 7px; }
+.signal h3 { font: 600 clamp(56px, 6vw, 86px)/.99 "Manrope", sans-serif; letter-spacing: -.075em; margin: 40px 0 23px; }
+.signal h3 em { color: #b9ec91; font: italic 500 1.08em/.9 "Playfair Display", serif; letter-spacing: -.07em; }
+.signal-description { color: #a6b0a4; max-width: 385px; font-size: 13px; line-height: 1.8; margin: 0 0 27px; }
+.signal-button { background: #c3ee99; color: #1d2b1d; font-size: 11px; font-weight: 700; padding: 15px 19px; min-width: 178px; display: flex; justify-content: space-between; }
+.signal-button:hover { background: #defabb; }
+.signal-meta { margin-top: auto; padding-top: 48px; display: flex; gap: 13px; font: 9px "DM Mono", monospace; color: #758775; letter-spacing: .04em; }
+.signal-meta span:nth-child(2) { color: #a7d782; }
+.radar-panel { position: relative; border-left: 1px solid #39443b; background-color: #1e2921; background-image: linear-gradient(#ffffff08 1px, transparent 1px), linear-gradient(90deg, #ffffff08 1px, transparent 1px); background-size: 40px 40px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.radar-top, .radar-bottom { position: absolute; left: 7%; right: 7%; display: flex; justify-content: space-between; color: #8ba18a; font: 9px/1.6 "DM Mono", monospace; letter-spacing: .07em; }
+.radar-top { top: 26px; }.radar-top span:last-child { color: #c2ed9e; font-size: 18px; }
+.radar-bottom { bottom: 25px; }.radar-bottom span:last-child { text-align: right; }
+.radar { position: relative; width: min(67%, 360px); aspect-ratio: 1; border: 1px solid #819b7360; border-radius: 50%; display: grid; place-items: center; }
+.radar-circle { position: absolute; border: 1px solid #819b7350; border-radius: 50%; }
+.radar-circle-1 { inset: 12%; }.radar-circle-2 { inset: 25%; }.radar-circle-3 { inset: 38%; }
+.radar-cross { position: absolute; inset: 0; background: linear-gradient(transparent calc(50% - .5px), #819b7350 50%, transparent calc(50% + .5px)), linear-gradient(90deg, transparent calc(50% - .5px), #819b7350 50%, transparent calc(50% + .5px)); }
+.radar-sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 25deg, transparent 0deg, #b6f18725 85deg, transparent 86deg); }
+.radar-center { z-index: 1; color: #dbffb8; font-size: 30px; text-shadow: 0 0 25px #c5ff91; }
+.radar-point { position: absolute; width: 5px; height: 5px; background: #c6f5a1; border-radius: 50%; box-shadow: 0 0 10px #c6f5a1; }
+.point-1 { top: 28%; left: 66%; }.point-2 { top: 68%; left: 29%; }.point-3 { top: 48%; left: 77%; }
+.signal-belief { background: #dce8d3; color: #273628; display: grid; grid-template-columns: .8fr 1.3fr 1fr auto; gap: 30px; align-items: start; padding: 42px 5.7%; }
+.belief-label { display: flex; justify-content: space-between; color: #6a7c68; font: 9px "DM Mono", monospace; letter-spacing: .07em; }
+.signal-belief h4 { font: 600 clamp(25px, 2.8vw, 38px)/1.1 "Manrope", sans-serif; letter-spacing: -.055em; margin: 0; }
+.signal-belief h4 em { font: italic 500 1.05em "Playfair Display", serif; }
+.signal-belief p { color: #657263; font-size: 11px; line-height: 1.8; margin: 3px 0 0; max-width: 250px; }
+.belief-icon { color: #7da078; font-size: 28px; }
+.signal .mock-footer { color: #7e8d7e; }
+.quiet { background: #eeeae2; color: #27322e; }
+.quiet .mock-header { border-color: #d3d5ca; }
+.quiet-logo { font: 600 26px "Playfair Display", serif; }.quiet-logo span { color: #6b826c; }
+.quiet .mock-header nav { color: #606c62; }
+.quiet-hero { padding: 83px 5.7% 78px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 8%; }
+.quiet .micro { color: #79877a; }
+.quiet h3 { margin: 35px 0 28px; font: 500 clamp(54px, 6vw, 84px)/1.02 "Playfair Display", serif; letter-spacing: -.055em; }
+.quiet h3 em { color: #809881; }
+.quiet-copy { max-width: 340px; color: #768078; font-size: 13px; line-height: 1.9; }
+.quiet-link { display: inline-block; border-bottom: 1px solid #819482; padding-bottom: 10px; margin-top: 25px; font-size: 11px; }.quiet-link span { margin-left: 35px; }
+.quiet-art { min-height: 350px; background: #c7d0bc; position: relative; overflow: hidden; display: grid; place-items: center; }
+.quiet-orb { width: 66%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #f6f1dc, #9fad93 60%, #667b69); box-shadow: 0 20px 40px #65745c44; }
+.quiet-art > span, .quiet-art small { position: absolute; font: 9px/1.5 "DM Mono", monospace; color: #536b57; letter-spacing: .06em; }.quiet-art > span { top: 22px; left: 22px; }.quiet-art small { bottom: 20px; right: 22px; }
+.quiet-belief { border-top: 1px solid #d3d5ca; padding: 52px 5.7%; display: grid; grid-template-columns: .8fr 1fr 1fr auto; gap: 25px; align-items: start; }
+.quiet-belief h4 { font: 500 30px "Playfair Display", serif; margin: 0; letter-spacing: -.04em; }.quiet-belief p { color: #788278; font-size: 11px; line-height: 1.9; margin: 0; }.quiet-asterisk { color: #8b9b84; font-size: 28px; }
+.quiet .mock-footer { border-top: 1px solid #d3d5ca; color: #899187; }
+.operator { background: #171a17; color: #e1e9d8; font-family: "DM Mono", monospace; }
+.operator .mock-header { border-color: #4a5441; }.operator-logo { font-size: 19px; }.operator-logo > span:last-child { font-size: 9px; margin-left: 8px; color: #a0aa98; }.operator-logo span:first-child, .operator h3 span { color: #c2f05b; }
+.operator .mock-header nav { font-size: 9px; color: #aab4a2; }
+.operator-hero { display: grid; grid-template-columns: .55fr 2fr .2fr; gap: 30px; padding: 90px 5.7% 75px; background-image: linear-gradient(#ffffff08 1px, transparent 1px), linear-gradient(90deg, #ffffff08 1px, transparent 1px); background-size: 48px 48px; }
+.operator-side { display: flex; flex-direction: column; justify-content: space-between; color: #85907e; font-size: 9px; line-height: 1.6; }
+.operator .micro { color: #a3bc8c; }
+.operator h3 { font: 800 clamp(56px, 6.7vw, 96px)/.95 "Manrope", sans-serif; letter-spacing: -.08em; margin: 38px 0; }
+.operator-copy { display: flex; justify-content: space-between; align-items: end; gap: 25px; }.operator-copy p { color: #a3ae9b; max-width: 300px; font: 12px/1.8 "DM Sans", sans-serif; }.operator-copy a { border: 1px solid #c2f05b; color: #c2f05b; padding: 15px; font-size: 10px; white-space: nowrap; }.operator-copy a span { margin-left: 35px; }
+.operator-index { text-align: right; font-size: 22px; color: #c2f05b; }.operator-index span { color: #65745b; }
+.operator-belief { background: #c2f05b; color: #202a18; padding: 46px 5.7%; display: grid; grid-template-columns: .7fr 1.4fr 1fr auto; gap: 25px; }.operator-belief > span:first-child { font-size: 9px; }.operator-belief h4 { font: 800 clamp(25px, 3vw, 40px)/1 "Manrope", sans-serif; letter-spacing: -.06em; margin: 0; }.operator-belief h4 span { color: #607c3c; }.operator-belief p { margin: 0; font: 11px/1.8 "DM Sans", sans-serif; max-width: 260px; }.operator-cross { font-size: 35px; }
+.operator .mock-footer { color: #84917a; }
+.human { background: #f3ede1; color: #334439; }.human .mock-header { border-color: #dbdcd0; }.human-logo { font: 700 17px "Manrope", sans-serif; letter-spacing: -.05em; }.human-logo span { color: #df8968; font-size: 25px; vertical-align: -3px; }.human .mock-header nav { color: #65736a; }.human-nav-button { border: 1px solid #99aa9b; border-radius: 30px; padding: 11px 18px; }
+.human-hero { display: grid; grid-template-columns: 1fr .8fr; gap: 8%; padding: 80px 5.7%; }.human .micro { color: #869080; }.human .micro span { color: #d98769; }.human h3 { font: 600 clamp(48px, 5.1vw, 72px)/1.06 "Manrope", sans-serif; letter-spacing: -.065em; margin: 30px 0 22px; }.human h3 em { font: italic 500 1.05em "Playfair Display", serif; color: #d48165; }.human-hero p:not(.micro) { max-width: 330px; color: #718077; font-size: 13px; line-height: 1.8; }.human-button { display: inline-block; background: #3d5a48; color: #fff; padding: 15px 20px; border-radius: 30px; font-size: 11px; margin-top: 20px; }.human-button span { margin-left: 30px; }
+.human-art { background: #d9e3ce; border-radius: 48% 48% 4px 4px; min-height: 370px; position: relative; display: grid; place-items: center; }.human-sun { color: #e5a487; font-size: clamp(150px, 19vw, 260px); line-height: 1; }.human-art > span { position: absolute; bottom: 25px; left: 30px; color: #7d927e; font: 9px/1.5 "DM Mono", monospace; }
+.human-belief { background: #e6d5c4; padding: 48px 5.7%; display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 40px; }.human-belief h4 { font: 600 30px/1.15 "Manrope", sans-serif; letter-spacing: -.05em; margin: 16px 0 0; }.human-belief h4 em { font: italic 500 1.1em "Playfair Display", serif; color: #c4785f; }.human-belief p { font-size: 11px; line-height: 1.9; color: #798075; margin: 28px 0 0; }.human-belief > span { color: #ca866f; font-size: 30px; }.human .mock-footer { color: #8b978c; }
+.fieldnote { background: #e9e5d9; color: #313a2d; }.fieldnote .mock-header { border-color: #babfb1; }.field-logo { font: 800 17px/.8 "Manrope", sans-serif; letter-spacing: -.04em; }.field-logo > span { float: left; font-size: 30px; margin-right: 10px; color: #879d68; }.field-logo small { font: 8px "DM Mono", monospace; letter-spacing: .05em; }.fieldnote .mock-header nav { font: 9px "DM Mono", monospace; }
+.field-hero { display: grid; grid-template-columns: .4fr 1.6fr .35fr; gap: 35px; padding: 85px 5.7%; }.field-number { font: 10px/1.5 "DM Mono", monospace; color: #7f8a78; }.field-number span { font-size: 35px; color: #a0ae92; }.fieldnote .micro { color: #8a9582; }.fieldnote h3 { font: 500 clamp(52px, 6vw, 85px)/1.04 "Playfair Display", serif; letter-spacing: -.065em; margin: 35px 0; }.fieldnote h3 em { color: #81936f; }.field-intro { display: flex; align-items: end; justify-content: space-between; gap: 30px; }.field-intro p { max-width: 310px; color: #788072; font-size: 12px; line-height: 1.9; }.field-intro a { border-bottom: 1px solid #87967f; padding-bottom: 10px; white-space: nowrap; font: 9px "DM Mono", monospace; }.field-intro a span { margin-left: 25px; }.field-seal { justify-self: end; align-self: center; border: 1px solid #9cac91; border-radius: 50%; width: 115px; height: 115px; display: grid; place-content: center; text-align: center; font: 8px/1.4 "DM Mono", monospace; color: #8b9c7d; transform: rotate(12deg); }.field-seal span { font-size: 28px; }
+.field-belief { border-top: 1px solid #babfb1; border-bottom: 1px solid #babfb1; display: grid; grid-template-columns: .8fr 1.4fr 1fr; gap: 30px; padding: 50px 5.7%; }.field-belief h4 { margin: 0; font: 500 30px/1.2 "Playfair Display", serif; }.field-belief h4 em { color: #849471; }.field-belief p { color: #788072; font-size: 11px; line-height: 1.9; margin: 0; }.fieldnote .mock-footer { color: #879081; }
+.gallery-footer { padding: 85px 0 45px; display: flex; align-items: center; justify-content: space-between; color: #899488; font: 10px "DM Mono", monospace; letter-spacing: .05em; }.gallery-footer > span { color: #d2dbce; }.gallery-footer > span span { color: #b9e58e; }.gallery-footer p { margin: 0; }
+@media (max-width: 900px) {
+  .concept-nav { flex-wrap: wrap; justify-content: flex-start; gap: 15px 24px; padding: 18px 0; }.nav-label { width: 100%; }
+  .signal-belief, .quiet-belief, .operator-belief { grid-template-columns: 1fr 1fr; }.belief-icon, .quiet-asterisk, .operator-cross { display: none; }
+  .mock-header nav { gap: 18px; }
+}
+@media (max-width: 650px) {
+  .gallery-header { padding: 0 5%; }.gallery-count, .brand-divider, .brand-muted, .intro-side { display: none; }
+  .intro, .concept-nav, .concept, .gallery-footer { width: 90%; }.intro { padding: 55px 0 45px; }.intro-copy { line-height: 1.6; }
+  .concept { padding-top: 45px; }.concept-caption > div { gap: 10px; }.caption-description, .caption-right { display: none; }
+  .mock-header { height: auto; min-height: 68px; gap: 15px; padding-top: 15px; padding-bottom: 15px; }.mock-header nav { gap: 12px; font-size: 10px; }.mock-header nav a:not(:last-child) { display: none; }
+  .signal-hero, .quiet-hero, .human-hero { grid-template-columns: 1fr; }.signal-copy { padding: 58px 7% 40px; }.signal h3 { margin-top: 30px; }.signal-meta { padding-top: 35px; flex-wrap: wrap; }.radar-panel { min-height: 320px; border-left: 0; border-top: 1px solid #39443b; }.radar { width: 220px; }
+  .signal-belief, .quiet-belief, .operator-belief, .human-belief, .field-belief { grid-template-columns: 1fr; gap: 18px; }.signal-belief p { max-width: none; }.belief-label { justify-content: flex-start; gap: 20px; }.mock-footer { flex-wrap: wrap; }.mock-footer span:nth-child(2) { display: none; }
+  .quiet-hero, .human-hero { padding: 60px 7%; }.quiet-art { min-height: 280px; }.quiet-orb { width: 55%; }.human-art { min-height: 290px; }.human-sun { font-size: 180px; }
+  .operator-hero { grid-template-columns: 1fr; padding: 60px 7%; }.operator-side, .operator-index { display: none; }.operator-copy, .field-intro { align-items: start; flex-direction: column; }.operator h3 { font-size: clamp(46px, 11vw, 70px); }.operator-belief p { max-width: none; }
+  .human-belief p { margin: 0; }.human-belief > span { display: none; }
+  .field-hero { grid-template-columns: 1fr; padding: 60px 7%; }.field-number, .field-seal { display: none; }.fieldnote h3 { font-size: clamp(48px, 11vw, 70px); }.field-intro { gap: 15px; }
+  .gallery-footer p { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="gallery-header">
+    <a class="gallery-brand" href="#top"><span class="brand-mark">✳</span> THE SECURITY EDIT <span class="brand-divider">/</span> <span class="brand-muted">DESIGN EXPLORATIONS</span></a>
+    <span class="gallery-count">FIVE CONCEPTS <span>✦</span> ONE MISSION</span>
+  </header>
+
+  <main id="top">
+    <section class="intro">
+      <div>
+        <p class="eyebrow"><span class="status-dot"></span> A PERSONAL BRAND EXPLORATION <span class="intro-number"> / &nbsp; 2026</span></p>
+        <h1>Security, <em>by design.</em></h1>
+        <p class="intro-copy">Five perspectives on a more human kind of cybersecurity. Explore the concepts below.</p>
+      </div>
+      <div class="intro-side"><span>THE BRIEF</span><p>Clear thinking.<br>Calmer operations.<br>Privacy, always.</p></div>
+    </section>
+
+    <nav class="concept-nav" aria-label="Jump to a concept">
+      <span class="nav-label">EXPLORE THE CONCEPTS <span>↘</span></span>
+      <a href="#concept-01"><b>01</b> The Signal</a>
+      <a href="#concept-02"><b>02</b> Quiet Confidence</a>
+      <a href="#concept-03"><b>03</b> The Operator</a>
+      <a href="#concept-04"><b>04</b> Human First</a>
+      <a href="#concept-05"><b>05</b> The Fieldnote</a>
+    </nav>
+
+    <section class="concept" id="concept-01" aria-labelledby="label-01">
+      <div class="concept-caption"><div><span class="caption-number">01 / 05</span><h2 id="label-01">The Signal</h2><span class="caption-description">PRECISE, TECHNICAL, ASSURED</span></div><span class="caption-right"><span class="status-dot"></span> HOMEPAGE CONCEPT</span></div>
+      <article class="mockup signal">
+        <header class="mock-header">
+          <a class="signal-logo" href="#concept-01"><span class="logo-symbol">✳</span> ESPEN<span class="logo-light"> / SECURITY</span></a>
+          <nav aria-label="The Signal navigation"><a href="#signal-about">About</a><a href="#signal-belief">Approach</a><a class="header-contact" href="https://skuggerud.no/contact/">Let's talk <span>↗</span></a></nav>
+        </header>
+        <div class="signal-hero" id="signal-about">
+          <div class="signal-copy">
+            <p class="micro"><span class="status-dot"></span> SECURITY OPERATIONS CONSULTANT <span class="micro-slash">//</span> ESPEN</p>
+            <h3>Clarity in<br>the <em>noise.</em></h3>
+            <p class="signal-description">I’m Espen. I help build thoughtful security operations that make it easier to see what matters, respond with confidence, and protect the people behind the data.</p>
+            <a class="signal-button" href="https://skuggerud.no/contact/">Start a conversation <span>↗</span></a>
+            <div class="signal-meta"><span>SECURITY OPERATIONS</span><span>✳</span><span>PRIVACY BY DESIGN</span></div>
+          </div>
+          <div class="radar-panel" aria-hidden="true">
+            <div class="radar-top"><span>OBSERVABILITY / 01</span><span>✳</span></div>
+            <div class="radar"><div class="radar-circle radar-circle-1"></div><div class="radar-circle radar-circle-2"></div><div class="radar-circle radar-circle-3"></div><div class="radar-cross"></div><div class="radar-sweep"></div><div class="radar-center">✳</div><i class="radar-point point-1"></i><i class="radar-point point-2"></i><i class="radar-point point-3"></i></div>
+            <div class="radar-bottom"><span>LESS NOISE.<br>MORE SIGNAL.</span><span>FIG. 01 — 05<br>SECURITY IN FOCUS</span></div>
+          </div>
+        </div>
+        <div class="signal-belief" id="signal-belief"><div class="belief-label"><span>01 / THE BELIEF</span><span>↘</span></div><h4>Security is about<br><em>people, first.</em></h4><p>Good security isn’t just about stopping threats. It protects trust, preserves privacy, and gives people the confidence to do their best work.</p><span class="belief-icon">✳</span></div>
+        <footer class="mock-footer"><span>© ESPEN / SECURITY OPERATIONS</span><span>BUILT ON TRUST. DESIGNED FOR PEOPLE.</span><a href="#top">BACK TO TOP ↑</a></footer>
+      </article>
+    </section>
+
+    <section class="concept" id="concept-02" aria-labelledby="label-02">
+      <div class="concept-caption"><div><span class="caption-number">02 / 05</span><h2 id="label-02">Quiet Confidence</h2><span class="caption-description">MINIMAL, EDITORIAL, HUMAN</span></div><span class="caption-right">HOMEPAGE CONCEPT</span></div>
+      <article class="mockup quiet">
+        <header class="mock-header"><a class="quiet-logo" href="#concept-02">espen<span>.</span></a><nav aria-label="Quiet Confidence navigation"><a href="#quiet-about">About</a><a href="#quiet-belief">Perspective</a><a href="https://skuggerud.no/contact/">Get in touch ↗</a></nav></header>
+        <div class="quiet-hero" id="quiet-about"><div><p class="micro">INDEPENDENT THINKING / SECURITY OPERATIONS</p><h3>Make space<br>for <em>confidence.</em></h3><p class="quiet-copy">Hello, I’m Espen — a security operations consultant interested in building calmer, more capable security environments.</p><a class="quiet-link" href="https://skuggerud.no/contact/">Let’s start a conversation <span>↗</span></a></div><div class="quiet-art" aria-hidden="true"><div class="quiet-orb"></div><span>SECURITY<br>WITH INTENTION.</span><small>01 — A DIFFERENT PERSPECTIVE</small></div></div>
+        <div class="quiet-belief" id="quiet-belief"><span class="micro">A NOTE ON WHAT MATTERS</span><h4>Protection is personal.</h4><p>Security and privacy make room for trust. When we protect information thoughtfully, we protect the people, choices, and relationships connected to it.</p><span class="quiet-asterisk">✳</span></div>
+        <footer class="mock-footer"><span>ESPEN / SECURITY OPERATIONS</span><span>THOUGHTFUL BY DESIGN.</span><a href="#top">BACK TO TOP ↑</a></footer>
+      </article>
+    </section>
+
+    <section class="concept" id="concept-03" aria-labelledby="label-03">
+      <div class="concept-caption"><div><span class="caption-number">03 / 05</span><h2 id="label-03">The Operator</h2><span class="caption-description">DIRECT, DIGITAL, UNFILTERED</span></div><span class="caption-right">HOMEPAGE CONCEPT</span></div>
+      <article class="mockup operator">
+        <header class="mock-header"><a class="operator-logo" href="#concept-03">[ E<span>_</span> ] <span>SECURITY OPERATIONS</span></a><nav aria-label="The Operator navigation"><a href="#operator-about">01 / BIO</a><a href="#operator-belief">02 / WHY IT MATTERS</a><a href="https://skuggerud.no/contact/">03 / CONTACT ↗</a></nav></header>
+        <div class="operator-hero" id="operator-about"><div class="operator-side"><span>INDEPENDENT<br>SECURITY<br>OPERATIONS</span><span>SCROLL TO<br>EXPLORE ↓</span></div><div><p class="micro"><span class="status-dot"></span> HUMAN AT THE KEYBOARD / ESPEN</p><h3>LESS NOISE<span>.</span><br>MORE SIGNAL<span>.</span></h3><div class="operator-copy"><p>I’m Espen. I work at the intersection of security operations, automation, and the people who rely on both.</p><a href="https://skuggerud.no/contact/">MESSAGE ME <span>↗</span></a></div></div><div class="operator-index" aria-hidden="true">01<br><span>—<br>05</span></div></div>
+        <div class="operator-belief" id="operator-belief"><span>[ THE MISSION ]</span><h4>DEFEND TRUST.<br><span>RESPECT PRIVACY.</span></h4><p>Good security helps people operate with confidence. Privacy ensures they can do so with dignity. Both deserve a place in every decision.</p><span class="operator-cross">+</span></div>
+        <footer class="mock-footer"><span>END OF TRANSMISSION_</span><span>SECURITY / PRIVACY / PEOPLE</span><a href="#top">BACK TO TOP ↑</a></footer>
+      </article>
+    </section>
+
+    <section class="concept" id="concept-04" aria-labelledby="label-04">
+      <div class="concept-caption"><div><span class="caption-number">04 / 05</span><h2 id="label-04">Human First</h2><span class="caption-description">WARM, OPEN, APPROACHABLE</span></div><span class="caption-right">HOMEPAGE CONCEPT</span></div>
+      <article class="mockup human">
+        <header class="mock-header"><a class="human-logo" href="#concept-04"><span>✺</span> hello, espen.</a><nav aria-label="Human First navigation"><a href="#human-about">A little about me</a><a href="#human-belief">What I believe</a><a class="human-nav-button" href="https://skuggerud.no/contact/">Say hello ↗</a></nav></header>
+        <div class="human-hero" id="human-about"><div><p class="micro">GOOD SECURITY STARTS WITH PEOPLE <span>✳</span></p><h3>Making the<br>digital world feel<br><em>a little safer.</em></h3><p>Hi, I’m Espen. I’m a security operations consultant who believes the best solutions make life simpler, not more complicated.</p><a class="human-button" href="https://skuggerud.no/contact/">Send me a message <span>↗</span></a></div><div class="human-art" aria-hidden="true"><div class="human-sun">✳</div><span>HERE FOR THE<br>HUMAN SIDE OF<br>SECURITY.</span></div></div>
+        <div class="human-belief" id="human-belief"><div><span class="micro">A LITTLE REMINDER</span><h4>Behind every bit<br>of data is a <em>person.</em></h4></div><p>Cybersecurity and privacy aren’t just technical concerns. They’re how we protect people’s trust, choices, and peace of mind in an increasingly connected world.</p><span>✺</span></div>
+        <footer class="mock-footer"><span>MADE WITH CARE / ESPEN</span><span>PEOPLE FIRST, ALWAYS.</span><a href="#top">BACK TO TOP ↑</a></footer>
+      </article>
+    </section>
+
+    <section class="concept" id="concept-05" aria-labelledby="label-05">
+      <div class="concept-caption"><div><span class="caption-number">05 / 05</span><h2 id="label-05">The Fieldnote</h2><span class="caption-description">TACTILE, REFLECTIVE, DISTINCTIVE</span></div><span class="caption-right">HOMEPAGE CONCEPT</span></div>
+      <article class="mockup fieldnote">
+        <header class="mock-header"><a class="field-logo" href="#concept-05"><span>✳</span> ESPEN<br><small>SECURITY OPERATIONS</small></a><nav aria-label="The Fieldnote navigation"><a href="#field-about">THE INTRO</a><a href="#field-belief">THE BELIEF</a><a href="https://skuggerud.no/contact/">GET IN TOUCH ↗</a></nav></header>
+        <div class="field-hero" id="field-about"><div class="field-number">FIELD<br>NOTE <span>01.</span></div><div><p class="micro">A NOTE FROM YOUR SECURITY OPERATIONS CONSULTANT</p><h3>On making<br>space for <em>trust.</em></h3><div class="field-intro"><p>I’m Espen, a security operations consultant focused on thoughtful systems, practical automation, and the people behind the technology.</p><a href="https://skuggerud.no/contact/">LET’S CONNECT <span>↗</span></a></div></div><div class="field-seal" aria-hidden="true">SECURITY<br><span>✳</span><br>FOR PEOPLE</div></div>
+        <div class="field-belief" id="field-belief"><span class="micro">FIELD NOTE / 02</span><h4>Privacy isn’t a feature.<br><em>It’s a foundation.</em></h4><p>Strong security protects more than systems. Alongside privacy, it safeguards the trust and freedom people need to navigate the digital world.</p></div>
+        <footer class="mock-footer"><span>ESPEN / SECURITY OPERATIONS</span><span>END NOTE — THANKS FOR READING</span><a href="#top">BACK TO TOP ↑</a></footer>
+      </article>
+    </section>
+  </main>
+  <footer class="gallery-footer"><span>THE SECURITY EDIT <span>✳</span></span><p>Five ideas. One thoughtful approach.</p><a href="#top">BACK TO TOP ↑</a></footer>
+</body>
+</html>
