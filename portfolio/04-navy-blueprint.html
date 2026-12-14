@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Espen / SOC Operations Consultant — Navy Blueprint</title>
+  <meta name="description" content="Espen Skuggerud — Security operations, automation, and platform engineering. SIEM/SOAR engineering, detection engineering, GitOps, and AI-assisted security operations.">
+  <title>Espen Skuggerud — Security Operations, Automation &amp; Platform Engineering</title>
   <style>
     :root {
       color-scheme: dark;
@@ -26,42 +27,43 @@
     }
 
     .concept {
-      --pad: clamp(1.25rem, 5vw, 5.5rem);
+      --pad: clamp(1.5rem, 3.5vw, 3.25rem);
       display: grid;
       min-width: 0;
     }
 
     .concept p:not(.role) {
-      line-height: 1.6;
-      max-width: 47ch;
+      line-height: 1.62;
+      max-width: 56ch;
+      color: #cbd9f0;
     }
 
-    .message {
-      display: inline-flex;
-      align-items: center;
-      gap: 1.2rem;
-      min-height: 44px;
-      margin: 0;
-      padding: .6rem 1rem;
-      background: #d2e1ff;
-      color: #14213b;
-      text-decoration: none;
-      font-weight: 700;
+    .concept p + p {
+      margin-top: .9rem;
     }
 
-    .message:hover {
+    .concept strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .inline-link {
+      color: #d2e1ff;
       text-decoration: underline;
       text-underline-offset: .2em;
     }
 
-    a:focus-visible {
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
       outline: 2px solid #d2e1ff;
-      outline-offset: 4px;
+      outline-offset: 3px;
     }
 
     .blueprint {
-      grid-template-columns: 1.2fr 1fr;
-      grid-template-rows: 1fr auto;
+      grid-template-columns: 1.08fr 1fr;
+      grid-template-rows: auto 1fr;
       min-height: calc(100svh - 1.5rem);
       background-color: #111f3c;
       background-image:
@@ -79,62 +81,208 @@
     }
 
     .blueprint h1 {
-      margin-block: .2em;
-      font: 700 clamp(3.75rem, 13vw, 12rem)/.95 var(--mono);
-      letter-spacing: -.09em;
+      margin-block: .35em .45em;
+      font: 700 clamp(2.25rem, 4.6vw, 4rem)/1.05 var(--mono);
+      letter-spacing: -.04em;
     }
 
     .blueprint .bio > p:not(.role) {
-      font-size: clamp(1rem, 1.6vw, 1.35rem);
+      font-size: clamp(.96rem, 1.15vw, 1.08rem);
     }
 
-    .blueprint .contact,
-    .blueprint .principle {
+    .blueprint .principle,
+    .blueprint .contact {
       padding: var(--pad);
       border-left: 1px solid #7086a9;
     }
 
-    .blueprint .contact {
-      display: flex;
-      align-items: end;
+    .blueprint .principle {
+      background: #172949;
       border-bottom: 1px solid #7086a9;
     }
 
-    .blueprint .principle {
-      background: #172949;
-    }
-
     .blueprint h2 {
-      margin-bottom: .65rem;
-      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      margin-bottom: .75rem;
+      font-size: clamp(1.1rem, 1.6vw, 1.35rem);
     }
 
-    @media (max-width: 42rem) {
+    .focus-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: .4rem;
+      color: #cbd9f0;
+      font-size: .94rem;
+      line-height: 1.55;
+    }
+
+    .interests {
+      margin-top: .95rem;
+      font-size: .88rem;
+      color: #b7cae8;
+    }
+
+    .contact-lead {
+      font-size: .95rem;
+      margin-bottom: 1rem !important;
+    }
+
+    form {
+      display: grid;
+      gap: .75rem;
+      max-width: 34rem;
+    }
+
+    .inline-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .75rem;
+    }
+
+    label {
+      display: block;
+      font: 700 .7rem/1.4 var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #c4d6ff;
+      margin-bottom: .25rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      background: #0c172e;
+      border: 1px solid #7086a9;
+      padding: .6rem .75rem;
+      color: #eaf3ff;
+      font: inherit;
+      font-size: .92rem;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 5rem;
+    }
+
+    .form-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: .2rem;
+    }
+
+    .message-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      min-height: 42px;
+      padding: .55rem 1.2rem;
+      background: #d2e1ff;
+      color: #14213b;
+      border: 0;
+      font: 700 .86rem/1 var(--mono);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .message-btn:hover {
+      background: #e4eeff;
+    }
+
+    .gh-link {
+      font: 600 .82rem/1.4 var(--mono);
+      color: #d2e1ff;
+      text-decoration: none;
+    }
+
+    .gh-link:hover {
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+
+    .ack {
+      font: 400 .82rem/1.4 var(--mono);
+      color: #d2e1ff;
+      min-height: 1.2em;
+    }
+
+    @media (max-width: 54rem) {
       .blueprint {
         grid-template-columns: 1fr;
-        grid-template-rows: 1fr auto auto;
+        grid-template-rows: auto auto auto;
       }
-      .blueprint .bio { grid-row: auto; }
+      .blueprint .bio { grid-row: auto; border-bottom: 1px solid #7086a9; }
       .blueprint .contact,
       .blueprint .principle { border-left: 0; }
-      .blueprint .contact { border-top: 1px solid #7086a9; }
+      .inline-fields { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <main class="concept blueprint blueprint-full">
     <header class="bio">
-      <p class="role">SOC operations consultant</p>
-      <h1>ether</h1>
-      <p>I help security teams turn detections into action by improving how they prioritize alerts and hand off incidents.</p>
+      <p class="role">Security Operations &middot; Automation &middot; Platform Engineering</p>
+      <h1>Espen Skuggerud</h1>
+      <p>
+        I work across <strong>security operations, automation, and platform engineering</strong>&mdash;building SOC capabilities, CI/CD pipelines, and automated operational workflows across security platforms and cloud environments.
+      </p>
+      <p>
+        My main areas are <strong>SIEM/SOAR engineering, detection engineering, GitOps, and AI-assisted security operations</strong>, alongside pursuing a <strong>Master&rsquo;s in Information Security (MIS)</strong> at NTNU. Outside of work, I build home lab infrastructure, automation, AI agents, and security-focused side projects on <a class="inline-link" href="https://github.com/espenssk" target="_blank" rel="noopener">GitHub</a>.
+      </p>
     </header>
-    <div class="contact">
-      <a class="message" href="mailto:contact@skuggerud.no">Message me <span aria-hidden="true">↗</span></a>
-    </div>
-    <section class="principle" aria-labelledby="privacy">
-      <h2 id="privacy">Cybersecurity &amp; privacy</h2>
-      <p>Build privacy into operations from the start: decide what to log, who can see it, and how long it’s needed before the first incident arrives.</p>
+
+    <section class="principle" aria-labelledby="focus">
+      <h2 id="focus">Current Focus</h2>
+      <ul class="focus-list">
+        <li><strong>Next-generation SOC architectures</strong> &mdash; scalable, high-signal security operations</li>
+        <li><strong>Configuration-as-Code &amp; GitOps</strong> &mdash; declarative pipelines for detections and platforms</li>
+        <li><strong>Security automation &amp; orchestration</strong> &mdash; SIEM/SOAR engineering that cuts manual toil</li>
+        <li><strong>AI-assisted operations</strong> &mdash; practical AI agents and engineering workflows for defenders</li>
+      </ul>
+      <p class="interests">
+        <strong>Interests:</strong> Security Operations (SOC) &middot; Security Automation &amp; SOAR &middot; Infrastructure &amp; Configuration as Code &middot; GitOps &middot; SIEM Engineering &middot; Linux &amp; Cloud Platforms &middot; AI for Security Operations
+      </p>
+    </section>
+
+    <section class="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Get in Touch</h2>
+      <p class="contact-lead">
+        Reach out regarding SOC engineering, security automation, or platform initiatives&mdash;or check out my projects on <a class="inline-link" href="https://github.com/espenssk" target="_blank" rel="noopener">GitHub</a>.
+      </p>
+      <form id="navyForm">
+        <div class="inline-fields">
+          <div>
+            <label for="nv-name">Name</label>
+            <input id="nv-name" name="name" type="text" required autocomplete="name" placeholder="Your name">
+          </div>
+          <div>
+            <label for="nv-email">Email</label>
+            <input id="nv-email" name="email" type="email" required autocomplete="email" placeholder="you@organization.com">
+          </div>
+        </div>
+        <div>
+          <label for="nv-msg">Message</label>
+          <textarea id="nv-msg" name="message" required placeholder="How can I help?"></textarea>
+        </div>
+        <div class="form-row">
+          <button type="submit" class="message-btn">Send message</button>
+          <a class="gh-link" href="https://github.com/espenssk" target="_blank" rel="noopener">github.com/espenssk &nearr;</a>
+        </div>
+        <div class="ack" id="navyAck" role="status" aria-live="polite"></div>
+      </form>
     </section>
   </main>
+
+  <script>
+    document.getElementById('navyForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!this.checkValidity()) return;
+      document.getElementById('navyAck').textContent = 'Message logged — I will reply soon.';
+      this.reset();
+    });
+  </script>
 </body>
 </html>

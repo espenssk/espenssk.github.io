@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Espen — SOC Operations Consultant</title>
+  <meta name="description" content="Espen Skuggerud — Security operations, automation, and platform engineering. SIEM/SOAR engineering, detection engineering, GitOps, and AI-assisted security operations.">
+  <title>Espen Skuggerud — Security Operations, Automation &amp; Platform Engineering</title>
   <style>
     :root {
       --sage: #e6e8df;
@@ -37,62 +38,92 @@
     .split {
       min-height: 100vh;
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
+      grid-template-columns: 1.12fr 0.88fr;
     }
 
     .left-pane {
       background: var(--sage);
-      padding: clamp(2.5rem, 7vw, 5.5rem);
+      padding: clamp(2.25rem, 5.5vw, 4.5rem);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 3.5rem;
+      gap: 2.5rem;
     }
 
     .right-pane {
       background: var(--linen);
-      padding: clamp(2.5rem, 7vw, 5.5rem);
+      padding: clamp(2.25rem, 5.5vw, 4.5rem);
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
 
     .role {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--muted);
-      margin: 0 0 1rem;
+      margin: 0 0 0.85rem;
     }
 
     h1 {
       font-family: Georgia, "Times New Roman", serif;
       font-weight: 400;
-      font-size: clamp(1.85rem, 3.1vw, 2.6rem);
-      line-height: 1.22;
+      font-size: clamp(1.9rem, 3.1vw, 2.6rem);
+      line-height: 1.2;
       letter-spacing: -0.015em;
-      margin: 0 0 1.15rem;
-      max-width: 19ch;
+      margin: 0 0 1.05rem;
     }
 
     p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 50ch;
+      font-size: 0.96rem;
+      max-width: 56ch;
     }
 
-    .privacy-note {
+    p + p {
+      margin-top: 0.85rem;
+    }
+
+    p strong,
+    .focus-list strong {
+      color: var(--forest);
+      font-weight: 600;
+    }
+
+    .text-link {
+      color: var(--forest);
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
+
+    .focus-note {
       border-top: 1px solid var(--line);
-      padding-top: 1.75rem;
+      padding-top: 1.6rem;
     }
 
     h2 {
       font-family: Georgia, "Times New Roman", serif;
       font-weight: 400;
-      font-size: 1.2rem;
-      margin: 0 0 0.55rem;
+      font-size: 1.25rem;
+      margin: 0 0 0.7rem;
       color: var(--forest);
+    }
+
+    .focus-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: 0.4rem;
+      color: var(--muted);
+      font-size: 0.93rem;
+      max-width: 56ch;
+    }
+
+    .interests {
+      margin-top: 1rem;
+      font-size: 0.88rem;
     }
 
     .contact-box {
@@ -101,12 +132,12 @@
     }
 
     .contact-box p {
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.5rem;
     }
 
     form {
       display: grid;
-      gap: 1.15rem;
+      gap: 1.1rem;
     }
 
     label {
@@ -170,14 +201,14 @@
       outline-offset: 3px;
     }
 
-    .email-quiet {
+    .gh-quiet {
       font-size: 0.84rem;
       color: var(--muted);
       text-decoration: none;
     }
 
-    .email-quiet:visited { color: var(--muted); }
-    .email-quiet:hover {
+    .gh-quiet:visited { color: var(--muted); }
+    .gh-quiet:hover {
       color: var(--forest);
       text-decoration: underline;
     }
@@ -199,25 +230,34 @@
   <main class="split">
     <div class="left-pane">
       <section aria-labelledby="n-bio">
-        <p class="role">Espen &mdash; SOC Operations Consultant</p>
-        <h1 id="n-bio">Designing thoughtful security operations that teams can sustain.</h1>
+        <p class="role">Security Operations &middot; Automation &middot; Platform Engineering</p>
+        <h1 id="n-bio">Espen Skuggerud</h1>
         <p>
-          I partner with security teams to bring calm structure to daily operations—building high-signal detections, streamlining SIEM and SOAR workflows, and automating routine tasks without adding complexity.
+          I work across <strong>security operations, automation, and platform engineering</strong>&mdash;building SOC capabilities, CI/CD pipelines, and automated operational workflows across security platforms and cloud environments.
+        </p>
+        <p>
+          My main areas are <strong>SIEM/SOAR engineering, detection engineering, GitOps, and AI-assisted security operations</strong>, alongside pursuing a <strong>Master&rsquo;s in Information Security (MIS)</strong> at NTNU. Outside of work, I build home lab infrastructure, automation, AI agents, and security-focused side projects on <a class="text-link" href="https://github.com/espenssk" target="_blank" rel="noopener">GitHub</a>.
         </p>
       </section>
 
-      <section class="privacy-note" aria-labelledby="n-privacy">
-        <h2 id="n-privacy">Why Cybersecurity &amp; Privacy Belong Together</h2>
-        <p>
-          Resilient security keeps organizations dependable; genuine privacy keeps people respected. Effective SOC operations never confuse protection with surveillance—relying on proportionate visibility, strict stewardship, and care for personal data.
+      <section class="focus-note" aria-labelledby="n-focus">
+        <h2 id="n-focus">Current Focus</h2>
+        <ul class="focus-list">
+          <li><strong>Next-generation SOC architectures</strong> &mdash; scalable, high-signal security operations</li>
+          <li><strong>Configuration-as-Code &amp; GitOps</strong> &mdash; declarative pipelines for detections and platforms</li>
+          <li><strong>Security automation &amp; orchestration</strong> &mdash; SIEM/SOAR engineering that cuts manual toil</li>
+          <li><strong>AI-assisted operations</strong> &mdash; practical AI agents and engineering workflows for defenders</li>
+        </ul>
+        <p class="interests">
+          <strong>Interests:</strong> Security Operations (SOC) &middot; Security Automation &amp; SOAR &middot; Infrastructure &amp; Configuration as Code &middot; GitOps &middot; SIEM Engineering &middot; Linux &amp; Cloud Platforms &middot; AI for Security Operations
         </p>
       </section>
     </div>
 
     <section class="right-pane" aria-labelledby="n-contact">
       <div class="contact-box">
-        <h2 id="n-contact" style="font-size: 1.45rem;">Message me</h2>
-        <p>For consulting inquiries, detection engineering, or a quiet conversation about your SOC.</p>
+        <h2 id="n-contact" style="font-size: 1.45rem;">Get in Touch</h2>
+        <p>Reach out regarding SOC engineering, security automation, or platform initiatives&mdash;or check out my projects on <a class="text-link" href="https://github.com/espenssk" target="_blank" rel="noopener">GitHub</a>.</p>
 
         <form id="nordicForm">
           <div>
@@ -226,15 +266,15 @@
           </div>
           <div>
             <label for="n-email">Email</label>
-            <input id="n-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com">
+            <input id="n-email" name="email" type="email" required autocomplete="email" placeholder="you@organization.com">
           </div>
           <div>
             <label for="n-msg">Message</label>
-            <textarea id="n-msg" name="message" required placeholder="Write a short message..."></textarea>
+            <textarea id="n-msg" name="message" required placeholder="How can I help?"></textarea>
           </div>
           <div class="submit-row">
-            <button type="submit">Message me</button>
-            <a class="email-quiet" href="mailto:contact@skuggerud.no">contact@skuggerud.no</a>
+            <button type="submit">Send message</button>
+            <a class="gh-quiet" href="https://github.com/espenssk" target="_blank" rel="noopener">github.com/espenssk &nearr;</a>
           </div>
           <div class="note-status" id="nordicAck" role="status" aria-live="polite"></div>
         </form>

@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Espen — SOC Operations Consultant (Amber Spec Blueprint)</title>
+  <meta name="description" content="Espen Skuggerud — Security operations, automation, and platform engineering. SIEM/SOAR engineering, detection engineering, GitOps, and AI-assisted security operations.">
+  <title>Espen Skuggerud — Security Operations, Automation &amp; Platform Engineering</title>
   <style>
     :root {
       --bg: #101418;
@@ -80,6 +81,41 @@
       color: var(--muted);
       font-size: 0.96rem;
       max-width: 68ch;
+    }
+
+    p + p {
+      margin-top: 0.85rem;
+    }
+
+    p strong,
+    .focus-list strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .inline-link {
+      color: var(--amber);
+      text-decoration: none;
+    }
+
+    .inline-link:hover {
+      text-decoration: underline;
+    }
+
+    .focus-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: 0.4rem;
+      color: #d6dee5;
+      font-size: 0.95rem;
+      max-width: 68ch;
+    }
+
+    .interests {
+      margin-top: 1rem;
+      font-size: 0.89rem;
+      color: var(--muted) !important;
     }
 
     .rationale-row {
@@ -187,39 +223,48 @@
   <main class="blueprint">
     <section class="spec-row" aria-labelledby="bp-bio">
       <div class="spec-meta">
-        <span>SEC-01 // Consultant Bio</span>
-        <span>SOC Architecture &amp; Automation</span>
+        <span>SEC-01 // Bio</span>
+        <span>Security Operations &middot; Automation &middot; Platform Engineering</span>
       </div>
-      <h1 id="bp-bio">Espen &mdash; Cybersecurity SOC Operations Consultant</h1>
+      <h1 id="bp-bio">Espen Skuggerud</h1>
       <p>
-        I specialize in engineering dependable Security Operations Centers: designing detection pipelines, tuning SIEM &amp; SOAR platforms, codifying response playbooks, and automating operational toil so defensive teams detect faster and respond with confidence.
+        I work across <strong>security operations, automation, and platform engineering</strong>&mdash;building SOC capabilities, CI/CD pipelines, and automated operational workflows across security platforms and cloud environments.
+      </p>
+      <p>
+        My main areas are <strong>SIEM/SOAR engineering, detection engineering, GitOps, and AI-assisted security operations</strong>, alongside pursuing a <strong>Master&rsquo;s in Information Security (MIS)</strong> at NTNU. Outside of work, I build home lab infrastructure, automation, AI agents, and security-focused side projects on <a class="inline-link" href="https://github.com/espenssk" target="_blank" rel="noopener">GitHub</a>.
       </p>
     </section>
 
-    <section class="spec-row rationale-row" aria-labelledby="bp-privacy">
+    <section class="spec-row rationale-row" aria-labelledby="bp-focus">
       <div class="spec-meta">
-        <span>SEC-02 // Why Cybersecurity &amp; Privacy Matter</span>
-        <span>Core Mandate</span>
+        <span>SEC-02 // Current Focus</span>
+        <span>Interests &amp; Architecture</span>
       </div>
-      <h2 id="bp-privacy">Resilient Systems, Protected People</h2>
-      <p>
-        Cybersecurity defends operational integrity against adversaries, while privacy defends individuals against overreach and exposure. A well-architected SOC proves you do not have to sacrifice one for the other—combining sharp threat visibility with disciplined data governance and trust.
+      <h2 id="bp-focus">Current Focus</h2>
+      <ul class="focus-list">
+        <li><strong>Next-generation SOC architectures</strong> &mdash; scalable, high-signal security operations</li>
+        <li><strong>Configuration-as-Code &amp; GitOps</strong> &mdash; declarative pipelines for detections and platforms</li>
+        <li><strong>Security automation &amp; orchestration</strong> &mdash; SIEM/SOAR engineering that cuts manual toil</li>
+        <li><strong>AI-assisted operations</strong> &mdash; practical AI agents and engineering workflows for defenders</li>
+      </ul>
+      <p class="interests">
+        <strong>Interests:</strong> Security Operations (SOC) &middot; Security Automation &amp; SOAR &middot; Infrastructure &amp; Configuration as Code &middot; GitOps &middot; SIEM Engineering &middot; Linux &amp; Cloud Platforms &middot; AI for Security Operations
       </p>
     </section>
 
-    <section class="spec-row" aria-labelledby="bp-contact">
+    <section class="spec-row" id="contact" aria-labelledby="bp-contact">
       <div class="spec-meta">
-        <span>SEC-03 // Message Me</span>
+        <span>SEC-03 // Get in Touch</span>
         <span>Direct Dispatch</span>
       </div>
       <div class="dispatch-grid">
         <div>
-          <h2 id="bp-contact">Message Me</h2>
+          <h2 id="bp-contact">Get in Touch</h2>
           <p>
-            Reach out regarding SOC consulting, detection engineering, or security automation initiatives.
+            Reach out regarding SOC engineering, security automation, or platform initiatives&mdash;or check out my projects on <a class="inline-link" href="https://github.com/espenssk" target="_blank" rel="noopener">GitHub</a>.
           </p>
           <div class="direct-box">
-            EMAIL // <a href="mailto:contact@skuggerud.no">contact@skuggerud.no</a>
+            GITHUB // <a href="https://github.com/espenssk" target="_blank" rel="noopener">github.com/espenssk</a>
           </div>
         </div>
 
@@ -231,14 +276,14 @@
             </div>
             <div>
               <label for="b-email">Email</label>
-              <input id="b-email" name="email" type="email" required autocomplete="email" placeholder="you@org.com">
+              <input id="b-email" name="email" type="email" required autocomplete="email" placeholder="you@organization.com">
             </div>
           </div>
           <div>
             <label for="b-msg">Message</label>
             <textarea id="b-msg" name="message" required placeholder="How can I help?"></textarea>
           </div>
-          <button type="submit">Message Me</button>
+          <button type="submit">Send message</button>
           <div class="ack" id="bpAck" role="status" aria-live="polite"></div>
         </form>
       </div>
